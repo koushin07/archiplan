@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+/* ─── Design Tokens ──────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg-deepest: #08090c;
+  --bg-base: #0e1017;
+  --bg-elevated: #151820;
+  --bg-card: #1a1e28;
+  --bg-card-hover: #1f2433;
+  --bg-input: #12151e;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text-primary: #e4e6ed;
+  --text-secondary: #8b90a3;
+  --text-tertiary: #555a6e;
+  --text-muted: #3d4155;
+
+  /* Accents */
+  --accent-indigo: #818cf8;
+  --accent-indigo-dim: rgba(129, 140, 248, 0.15);
+  --accent-indigo-glow: rgba(129, 140, 248, 0.25);
+  --accent-amber: #fbbf24;
+  --accent-amber-dim: rgba(251, 191, 36, 0.12);
+  --accent-emerald: #34d399;
+  --accent-emerald-dim: rgba(52, 211, 153, 0.12);
+  --accent-rose: #fb7185;
+  --accent-rose-dim: rgba(251, 113, 133, 0.12);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-dim: rgba(34, 211, 238, 0.12);
+  --accent-violet: #a78bfa;
+  --accent-violet-dim: rgba(167, 139, 250, 0.12);
+  --accent-orange: #fb923c;
+  --accent-orange-dim: rgba(251, 146, 60, 0.12);
+  --accent-pink: #f472b6;
+  --accent-pink-dim: rgba(244, 114, 182, 0.12);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --shadow-glow-indigo: 0 0 20px rgba(129, 140, 248, 0.15);
+  --shadow-glow-amber: 0 0 20px rgba(251, 191, 36, 0.1);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Fonts */
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* ─── Base Reset ─────────────────────────────────────── */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-deepest);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-indigo-dim);
+  color: var(--accent-indigo);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ─── React Flow Overrides ───────────────────────────── */
+.react-flow {
+  --xy-background-color: var(--bg-base) !important;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* Edge styling */
+.react-flow__edge-path {
+  stroke: var(--text-tertiary) !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--accent-indigo) !important;
+  filter: drop-shadow(0 0 4px var(--accent-indigo-glow));
+}
+
+/* Connection line (while dragging) */
+.react-flow__connection-path {
+  stroke: var(--accent-indigo) !important;
+  stroke-width: 2 !important;
+  stroke-dasharray: 6 3;
+  animation: dash-flow 0.5s linear infinite;
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -9; }
+}
+
+/* Controls panel */
+.react-flow__controls {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  fill: var(--text-secondary) !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: all var(--duration-fast) ease;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-card-hover) !important;
+  fill: var(--text-primary) !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+/* Minimap */
+.react-flow__minimap {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+  overflow: hidden;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(129, 140, 248, 0.08) !important;
+  stroke: var(--accent-indigo) !important;
+  stroke-width: 1 !important;
+}
+
+/* Attribution */
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Node handles — hidden by default, visible on hover/select/connecting */
+.react-flow__handle {
+  opacity: 0 !important;
+  transition: opacity 150ms ease !important;
+}
+
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle,
+.react-flow.connecting .react-flow__handle {
+  opacity: 1 !important;
+}
+
+/* Node selection */
+.react-flow__node.selected > div {
+  box-shadow: 0 0 0 2px var(--accent-indigo), var(--shadow-glow-indigo) !important;
+}
+
+/* ─── TipTap Editor ──────────────────────────────────── */
+.tiptap {
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tiptap p {
+  margin: 0 0 0.4em;
+}
+
+.tiptap h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0.6em 0 0.3em;
+  color: var(--text-primary);
+}
+
+.tiptap ul, .tiptap ol {
+  padding-left: 1.2em;
+  margin: 0.3em 0;
+}
+
+.tiptap li {
+  margin: 0.15em 0;
+}
+
+.tiptap code {
+  background: var(--accent-indigo-dim);
+  color: var(--accent-indigo);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.tiptap pre {
+  background: var(--bg-deepest);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.6em 0.8em;
+  margin: 0.4em 0;
+  overflow-x: auto;
+}
+
+.tiptap pre code {
+  background: none;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-12px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-down {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-indigo-glow); }
+  50% { box-shadow: 0 0 12px 2px var(--accent-indigo-glow); }
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-out-expo);
+}
+
+.animate-slide-right {
+  animation: slide-in-right var(--duration-slow) var(--ease-out-expo);
+}
+
+.animate-slide-left {
+  animation: slide-in-left var(--duration-normal) var(--ease-out-expo);
+}
+
+.animate-slide-down {
+  animation: slide-down var(--duration-normal) var(--ease-out-expo);
+}
+
+.animate-scale-in {
+  animation: scale-in var(--duration-normal) var(--ease-out-expo);
+}
+
+/* ─── Utility Overrides ──────────────────────────────── */
+input, textarea, select {
+  font-family: var(--font-sans);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
